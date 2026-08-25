@@ -1,0 +1,5577 @@
+{
+  "manifest_schema_version": 3,
+  "sdk_version": "5.11.0",
+  "app_id": "databricks-connector",
+  "version": "0.1.0",
+  "name": "Databricks",
+  "description": "Connect your own Databricks workspace to manage clusters, jobs, SQL warehouses, Unity Catalog, repos, and secrets scopes, and audit workspace cost and health -- from Imperal. Uses your own Personal Access Token or OAuth service principal -- nothing is hosted or proxied by Imperal beyond the request itself.",
+  "icon": "icon.svg",
+  "actions_explicit": true,
+  "system": false,
+  "capabilities": [
+    "databricks:read",
+    "databricks:write"
+  ],
+  "tools": [
+    {
+      "name": "connect_databricks",
+      "description": "Connect your own Databricks workspace by saving its workspace URL plus a Personal Access Token or OAuth service principal, after checking it actually works.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.provider.connected"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "workspace_url": {
+            "default": "",
+            "description": "Your Databricks workspace URL, e.g. https://dbc-a1b2c3d4-e5f6.cloud.databricks.com",
+            "title": "Workspace Url",
+            "type": "string"
+          },
+          "auth_mode": {
+            "default": "pat",
+            "description": "Auth mode: 'pat' (Personal Access Token) or 'oauth_m2m' (OAuth service principal).",
+            "title": "Auth Mode",
+            "type": "string"
+          },
+          "access_token": {
+            "default": "",
+            "description": "Personal Access Token, if auth_mode='pat'.",
+            "title": "Access Token",
+            "type": "string"
+          },
+          "client_id": {
+            "default": "",
+            "description": "OAuth service principal Client ID, if auth_mode='oauth_m2m'.",
+            "title": "Client Id",
+            "type": "string"
+          },
+          "client_secret": {
+            "default": "",
+            "description": "OAuth service principal Client Secret, if auth_mode='oauth_m2m'.",
+            "title": "Client Secret",
+            "type": "string"
+          },
+          "label": {
+            "default": "",
+            "description": "Optional friendly name for this connection.",
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "title": "ConnectDatabricksParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "connected": {
+            "default": false,
+            "title": "Connected",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "workspace_url": {
+            "default": "",
+            "title": "Workspace Url",
+            "type": "string"
+          }
+        },
+        "title": "ProviderConnection",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.connect_databricks",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_connections",
+      "description": "List the connected Databricks workspaces.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "description": "Explicit empty params model -- V17 disallows untyped handlers.",
+        "properties": {},
+        "title": "NoParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "ProviderConnection": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "connected": {
+                "default": false,
+                "title": "Connected",
+                "type": "boolean"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "workspace_url": {
+                "default": "",
+                "title": "Workspace Url",
+                "type": "string"
+              }
+            },
+            "title": "ProviderConnection",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ProviderConnection"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "ProviderConnectionList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_connections",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "disconnect_databricks",
+      "description": "Disconnect a Databricks workspace: deletes the saved PAT/OAuth credentials. Nothing in Databricks itself is changed.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.provider.disconnected"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "description": "Connection id from list_connections.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "DisconnectDatabricksParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DeleteResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.disconnect_databricks",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_clusters",
+      "description": "List clusters in the connected Databricks workspace, with their state, size, and auto-termination setting.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "title": "ListClustersParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksCluster": {
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Id"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "cluster_id": {
+                "default": "",
+                "title": "Cluster Id",
+                "type": "string"
+              },
+              "cluster_name": {
+                "default": "",
+                "title": "Cluster Name",
+                "type": "string"
+              },
+              "state": {
+                "default": "",
+                "title": "State",
+                "type": "string"
+              },
+              "node_type_id": {
+                "default": "",
+                "title": "Node Type Id",
+                "type": "string"
+              },
+              "num_workers": {
+                "default": 0,
+                "title": "Num Workers",
+                "type": "integer"
+              },
+              "autotermination_minutes": {
+                "default": 0,
+                "title": "Autotermination Minutes",
+                "type": "integer"
+              },
+              "spark_version": {
+                "default": "",
+                "title": "Spark Version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "title": "DatabricksCluster",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksCluster"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "ClusterList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_clusters",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "get_cluster",
+      "description": "Read one cluster in full by its id.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "cluster_id": {
+            "description": "Cluster id from list_clusters.",
+            "title": "Cluster Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cluster_id"
+        ],
+        "title": "ClusterActionParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "cluster_id": {
+            "default": "",
+            "title": "Cluster Id",
+            "type": "string"
+          },
+          "cluster_name": {
+            "default": "",
+            "title": "Cluster Name",
+            "type": "string"
+          },
+          "state": {
+            "default": "",
+            "title": "State",
+            "type": "string"
+          },
+          "node_type_id": {
+            "default": "",
+            "title": "Node Type Id",
+            "type": "string"
+          },
+          "num_workers": {
+            "default": 0,
+            "title": "Num Workers",
+            "type": "integer"
+          },
+          "autotermination_minutes": {
+            "default": 0,
+            "title": "Autotermination Minutes",
+            "type": "integer"
+          },
+          "spark_version": {
+            "default": "",
+            "title": "Spark Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DatabricksCluster",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.get_cluster",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "create_cluster",
+      "description": "Create a new all-purpose cluster with a given node type, worker count, and Databricks Runtime version.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.cluster.created"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "cluster_name": {
+            "description": "Name for the new cluster.",
+            "title": "Cluster Name",
+            "type": "string"
+          },
+          "spark_version": {
+            "description": "Databricks Runtime version, e.g. '14.3.x-scala2.12'.",
+            "title": "Spark Version",
+            "type": "string"
+          },
+          "node_type_id": {
+            "description": "Node type, e.g. 'i3.xlarge' (AWS) or 'Standard_DS3_v2' (Azure).",
+            "title": "Node Type Id",
+            "type": "string"
+          },
+          "num_workers": {
+            "default": 1,
+            "description": "Number of worker nodes (0 for a single-node cluster).",
+            "title": "Num Workers",
+            "type": "integer"
+          },
+          "autotermination_minutes": {
+            "default": 30,
+            "description": "Minutes of inactivity before auto-terminating. 0 disables it (not recommended -- costs money while idle).",
+            "title": "Autotermination Minutes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cluster_name",
+          "spark_version",
+          "node_type_id"
+        ],
+        "title": "CreateClusterParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "cluster_id": {
+            "default": "",
+            "title": "Cluster Id",
+            "type": "string"
+          },
+          "cluster_name": {
+            "default": "",
+            "title": "Cluster Name",
+            "type": "string"
+          },
+          "state": {
+            "default": "",
+            "title": "State",
+            "type": "string"
+          },
+          "node_type_id": {
+            "default": "",
+            "title": "Node Type Id",
+            "type": "string"
+          },
+          "num_workers": {
+            "default": 0,
+            "title": "Num Workers",
+            "type": "integer"
+          },
+          "autotermination_minutes": {
+            "default": 0,
+            "title": "Autotermination Minutes",
+            "type": "integer"
+          },
+          "spark_version": {
+            "default": "",
+            "title": "Spark Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DatabricksCluster",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.create_cluster",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "start_cluster",
+      "description": "Start a terminated cluster.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.cluster.started"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "cluster_id": {
+            "description": "Cluster id from list_clusters.",
+            "title": "Cluster Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cluster_id"
+        ],
+        "title": "ClusterActionParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DeleteResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.start_cluster",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "terminate_cluster",
+      "description": "Terminate a running cluster (stops billing; can be restarted later).",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.cluster.terminated"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "cluster_id": {
+            "description": "Cluster id from list_clusters.",
+            "title": "Cluster Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cluster_id"
+        ],
+        "title": "ClusterActionParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DeleteResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.terminate_cluster",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "restart_cluster",
+      "description": "Restart a running cluster.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.cluster.restarted"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "cluster_id": {
+            "description": "Cluster id from list_clusters.",
+            "title": "Cluster Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cluster_id"
+        ],
+        "title": "ClusterActionParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DeleteResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.restart_cluster",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "resize_cluster",
+      "description": "Change a cluster's worker count.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.cluster.resized"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "cluster_id": {
+            "description": "Cluster id from list_clusters.",
+            "title": "Cluster Id",
+            "type": "string"
+          },
+          "num_workers": {
+            "description": "New target number of worker nodes.",
+            "title": "Num Workers",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cluster_id",
+          "num_workers"
+        ],
+        "title": "ResizeClusterParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DeleteResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.resize_cluster",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "delete_cluster",
+      "description": "Permanently delete a cluster. Cannot be undone.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.cluster.deleted"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "cluster_id": {
+            "description": "Cluster id to permanently delete.",
+            "title": "Cluster Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "cluster_id"
+        ],
+        "title": "DeleteClusterParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DeleteResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.delete_cluster",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_jobs",
+      "description": "List jobs configured in the connected Databricks workspace.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "title": "ListJobsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksJob": {
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Id"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "job_id": {
+                "default": "",
+                "title": "Job Id",
+                "type": "string"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "creator": {
+                "default": "",
+                "title": "Creator",
+                "type": "string"
+              },
+              "schedule_summary": {
+                "default": "",
+                "title": "Schedule Summary",
+                "type": "string"
+              },
+              "last_run_status": {
+                "default": "",
+                "title": "Last Run Status",
+                "type": "string"
+              },
+              "last_run_result": {
+                "default": "",
+                "title": "Last Run Result",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "title": "DatabricksJob",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksJob"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "JobList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_jobs",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "get_job",
+      "description": "Read one job in full by its id.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "job_id": {
+            "description": "Job id from list_jobs.",
+            "title": "Job Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "GetJobParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "job_id": {
+            "default": "",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "name": {
+            "default": "",
+            "title": "Name",
+            "type": "string"
+          },
+          "creator": {
+            "default": "",
+            "title": "Creator",
+            "type": "string"
+          },
+          "schedule_summary": {
+            "default": "",
+            "title": "Schedule Summary",
+            "type": "string"
+          },
+          "last_run_status": {
+            "default": "",
+            "title": "Last Run Status",
+            "type": "string"
+          },
+          "last_run_result": {
+            "default": "",
+            "title": "Last Run Result",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DatabricksJob",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.get_job",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "delete_job",
+      "description": "Permanently delete a job. Cannot be undone.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.job.deleted"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "job_id": {
+            "description": "Job id to permanently delete.",
+            "title": "Job Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "DeleteJobParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DeleteResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.delete_job",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "run_job",
+      "description": "Run a job right now, on demand, regardless of its schedule.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.job.run_triggered"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "job_id": {
+            "description": "Job id from list_jobs.",
+            "title": "Job Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "title": "RunJobParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "run_id": {
+            "default": "",
+            "title": "Run Id",
+            "type": "string"
+          },
+          "job_id": {
+            "default": "",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "state": {
+            "default": "",
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "RunResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.run_job",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "cancel_run",
+      "description": "Cancel a running or pending job run.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "databricks.job.run_cancelled"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "run_id": {
+            "description": "Run id from list_job_runs.",
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id"
+        ],
+        "title": "CancelRunParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DeleteResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.cancel_run",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_job_runs",
+      "description": "List recent job runs in the connected Databricks workspace, optionally filtered to one job.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "job_id": {
+            "default": "",
+            "description": "Optional job id to filter to one job's runs.",
+            "title": "Job Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "description": "Max number of runs to return.",
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "ListJobRunsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksJobRun": {
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Id"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "run_id": {
+                "default": "",
+                "title": "Run Id",
+                "type": "string"
+              },
+              "job_id": {
+                "default": "",
+                "title": "Job Id",
+                "type": "string"
+              },
+              "run_name": {
+                "default": "",
+                "title": "Run Name",
+                "type": "string"
+              },
+              "life_cycle_state": {
+                "default": "",
+                "title": "Life Cycle State",
+                "type": "string"
+              },
+              "result_state": {
+                "default": "",
+                "title": "Result State",
+                "type": "string"
+              },
+              "start_time": {
+                "default": "",
+                "title": "Start Time",
+                "type": "string"
+              },
+              "duration_seconds": {
+                "default": 0,
+                "title": "Duration Seconds",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "title": "DatabricksJobRun",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksJobRun"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "JobRunList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_job_runs",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_sql_warehouses",
+      "description": "List SQL warehouses (Databricks SQL compute) in the connected workspace.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "title": "ListSqlWarehousesParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksSqlWarehouse": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "state": {
+                "default": "",
+                "title": "State",
+                "type": "string"
+              },
+              "cluster_size": {
+                "default": "",
+                "title": "Cluster Size",
+                "type": "string"
+              },
+              "auto_stop_mins": {
+                "default": 0,
+                "title": "Auto Stop Mins",
+                "type": "integer"
+              },
+              "num_clusters": {
+                "default": 0,
+                "title": "Num Clusters",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "DatabricksSqlWarehouse",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksSqlWarehouse"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "SqlWarehouseList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_sql_warehouses",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "create_sql_warehouse",
+      "description": "Create a new SQL warehouse (Databricks SQL compute cluster).",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name for the new SQL warehouse.",
+            "title": "Name",
+            "type": "string"
+          },
+          "cluster_size": {
+            "default": "Small",
+            "description": "Cluster size, e.g. '2X-Small', 'Small', 'Medium', 'Large'.",
+            "title": "Cluster Size",
+            "type": "string"
+          },
+          "auto_stop_mins": {
+            "default": 10,
+            "description": "Minutes of inactivity before auto-stopping.",
+            "title": "Auto Stop Mins",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "CreateSqlWarehouseParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "name": {
+            "default": "",
+            "title": "Name",
+            "type": "string"
+          },
+          "state": {
+            "default": "",
+            "title": "State",
+            "type": "string"
+          },
+          "cluster_size": {
+            "default": "",
+            "title": "Cluster Size",
+            "type": "string"
+          },
+          "auto_stop_mins": {
+            "default": 0,
+            "title": "Auto Stop Mins",
+            "type": "integer"
+          },
+          "num_clusters": {
+            "default": 0,
+            "title": "Num Clusters",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "DatabricksSqlWarehouse",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.create_sql_warehouse",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "start_sql_warehouse",
+      "description": "Start a stopped SQL warehouse.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "warehouse_id": {
+            "description": "SQL warehouse id from list_sql_warehouses.",
+            "title": "Warehouse Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "warehouse_id"
+        ],
+        "title": "SqlWarehouseActionParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.start_sql_warehouse",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "stop_sql_warehouse",
+      "description": "Stop a running SQL warehouse.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "warehouse_id": {
+            "description": "SQL warehouse id from list_sql_warehouses.",
+            "title": "Warehouse Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "warehouse_id"
+        ],
+        "title": "SqlWarehouseActionParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.stop_sql_warehouse",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "delete_sql_warehouse",
+      "description": "Permanently delete a SQL warehouse. Cannot be undone.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "warehouse_id": {
+            "description": "SQL warehouse id to permanently delete.",
+            "title": "Warehouse Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "warehouse_id"
+        ],
+        "title": "DeleteSqlWarehouseParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.delete_sql_warehouse",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "execute_sql",
+      "description": "Execute a SQL statement against a SQL warehouse. Returns a statement id -- poll get_statement_status for results if not immediately done.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "warehouse_id": {
+            "description": "SQL warehouse id to run the statement on.",
+            "title": "Warehouse Id",
+            "type": "string"
+          },
+          "statement": {
+            "description": "SQL statement to execute.",
+            "title": "Statement",
+            "type": "string"
+          },
+          "catalog": {
+            "default": "",
+            "description": "Unity Catalog catalog name to run in (optional).",
+            "title": "Catalog",
+            "type": "string"
+          },
+          "schema_name": {
+            "default": "",
+            "description": "Schema name to run in (optional).",
+            "title": "Schema Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "warehouse_id",
+          "statement"
+        ],
+        "title": "ExecuteSqlParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "statement_id": {
+            "default": "",
+            "title": "Statement Id",
+            "type": "string"
+          },
+          "is_done": {
+            "default": false,
+            "title": "Is Done",
+            "type": "boolean"
+          },
+          "row_count": {
+            "default": 0,
+            "title": "Row Count",
+            "type": "integer"
+          },
+          "columns_json": {
+            "default": "[]",
+            "title": "Columns Json",
+            "type": "string"
+          },
+          "rows_json": {
+            "default": "[]",
+            "title": "Rows Json",
+            "type": "string"
+          },
+          "error_detail": {
+            "default": "",
+            "title": "Error Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "SqlStatementResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.execute_sql",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "get_statement_status",
+      "description": "Read a SQL statement's current status and result rows, by statement id from execute_sql -- poll if is_done is False.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "statement_id": {
+            "description": "Statement id from execute_sql.",
+            "title": "Statement Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "statement_id"
+        ],
+        "title": "GetStatementStatusParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "default": "",
+            "title": "Status",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "statement_id": {
+            "default": "",
+            "title": "Statement Id",
+            "type": "string"
+          },
+          "is_done": {
+            "default": false,
+            "title": "Is Done",
+            "type": "boolean"
+          },
+          "row_count": {
+            "default": 0,
+            "title": "Row Count",
+            "type": "integer"
+          },
+          "columns_json": {
+            "default": "[]",
+            "title": "Columns Json",
+            "type": "string"
+          },
+          "rows_json": {
+            "default": "[]",
+            "title": "Rows Json",
+            "type": "string"
+          },
+          "error_detail": {
+            "default": "",
+            "title": "Error Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "SqlStatementResult",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.get_statement_status",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "cancel_statement",
+      "description": "Cancel a running SQL statement.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "statement_id": {
+            "description": "Statement id from execute_sql.",
+            "title": "Statement Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "statement_id"
+        ],
+        "title": "GetStatementStatusParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.cancel_statement",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_catalogs",
+      "description": "List Unity Catalog catalogs in the connected Databricks workspace.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "title": "ListCatalogsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksCatalog": {
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Id"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "owner": {
+                "default": "",
+                "title": "Owner",
+                "type": "string"
+              },
+              "comment": {
+                "default": "",
+                "title": "Comment",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "title": "DatabricksCatalog",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksCatalog"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "CatalogList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_catalogs",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_uc_schemas",
+      "description": "List Unity Catalog schemas inside one catalog.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "catalog_name": {
+            "description": "Catalog name from list_catalogs.",
+            "title": "Catalog Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "catalog_name"
+        ],
+        "title": "ListSchemasParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksSchema": {
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Id"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "catalog_name": {
+                "default": "",
+                "title": "Catalog Name",
+                "type": "string"
+              },
+              "owner": {
+                "default": "",
+                "title": "Owner",
+                "type": "string"
+              },
+              "comment": {
+                "default": "",
+                "title": "Comment",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "title": "DatabricksSchema",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksSchema"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "SchemaList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_uc_schemas",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_uc_tables",
+      "description": "List Unity Catalog tables inside one catalog/schema.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "catalog_name": {
+            "description": "Catalog name.",
+            "title": "Catalog Name",
+            "type": "string"
+          },
+          "schema_name": {
+            "description": "Schema name.",
+            "title": "Schema Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "catalog_name",
+          "schema_name"
+        ],
+        "title": "ListTablesParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksTable": {
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Id"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "full_name": {
+                "default": "",
+                "title": "Full Name",
+                "type": "string"
+              },
+              "table_type": {
+                "default": "",
+                "title": "Table Type",
+                "type": "string"
+              },
+              "data_source_format": {
+                "default": "",
+                "title": "Data Source Format",
+                "type": "string"
+              },
+              "owner": {
+                "default": "",
+                "title": "Owner",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "title": "DatabricksTable",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksTable"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "TableList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_uc_tables",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "get_uc_table",
+      "description": "Read one Unity Catalog table in full by its full name (catalog.schema.table).",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "full_name": {
+            "description": "Fully qualified table name, e.g. catalog.schema.table.",
+            "title": "Full Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "full_name"
+        ],
+        "title": "GetTableParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "name": {
+            "default": "",
+            "title": "Name",
+            "type": "string"
+          },
+          "full_name": {
+            "default": "",
+            "title": "Full Name",
+            "type": "string"
+          },
+          "table_type": {
+            "default": "",
+            "title": "Table Type",
+            "type": "string"
+          },
+          "data_source_format": {
+            "default": "",
+            "title": "Data Source Format",
+            "type": "string"
+          },
+          "owner": {
+            "default": "",
+            "title": "Owner",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "DatabricksTable",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.get_uc_table",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "delete_uc_table",
+      "description": "Permanently delete a Unity Catalog table. Cannot be undone.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "full_name": {
+            "description": "Fully qualified table name to permanently delete.",
+            "title": "Full Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "full_name"
+        ],
+        "title": "DeleteTableParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.delete_uc_table",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_repos",
+      "description": "List Git repos checked out into the connected Databricks workspace.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "title": "ListReposParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksRepo": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "default": "",
+                "title": "Url",
+                "type": "string"
+              },
+              "path": {
+                "default": "",
+                "title": "Path",
+                "type": "string"
+              },
+              "branch": {
+                "default": "",
+                "title": "Branch",
+                "type": "string"
+              },
+              "provider": {
+                "default": "",
+                "title": "Provider",
+                "type": "string"
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "title": "DatabricksRepo",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksRepo"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "RepoList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_repos",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "create_repo",
+      "description": "Check out a new Git repo into the connected Databricks workspace.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "url": {
+            "description": "Git repository URL to clone.",
+            "title": "Url",
+            "type": "string"
+          },
+          "provider": {
+            "description": "Git provider, e.g. 'gitHub', 'gitLab', 'bitbucketCloud'.",
+            "title": "Provider",
+            "type": "string"
+          },
+          "path": {
+            "default": "",
+            "description": "Workspace path to clone into (optional -- Databricks picks a default).",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "provider"
+        ],
+        "title": "CreateRepoParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "default": "",
+            "title": "Url",
+            "type": "string"
+          },
+          "path": {
+            "default": "",
+            "title": "Path",
+            "type": "string"
+          },
+          "branch": {
+            "default": "",
+            "title": "Branch",
+            "type": "string"
+          },
+          "provider": {
+            "default": "",
+            "title": "Provider",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "DatabricksRepo",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.create_repo",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "update_repo",
+      "description": "Update an existing repo checkout's branch or tag.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "repo_id": {
+            "description": "Repo id from list_repos.",
+            "title": "Repo Id",
+            "type": "string"
+          },
+          "branch": {
+            "description": "Branch or tag to pull/checkout.",
+            "title": "Branch",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_id",
+          "branch"
+        ],
+        "title": "UpdateRepoParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "default": "",
+            "title": "Url",
+            "type": "string"
+          },
+          "path": {
+            "default": "",
+            "title": "Path",
+            "type": "string"
+          },
+          "branch": {
+            "default": "",
+            "title": "Branch",
+            "type": "string"
+          },
+          "provider": {
+            "default": "",
+            "title": "Provider",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "DatabricksRepo",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.update_repo",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "delete_repo",
+      "description": "Permanently remove a repo checkout from the workspace. Cannot be undone.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "repo_id": {
+            "description": "Repo id to permanently remove from the workspace.",
+            "title": "Repo Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "repo_id"
+        ],
+        "title": "DeleteRepoParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.delete_repo",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_secret_scopes",
+      "description": "List secret scopes configured in the connected Databricks workspace.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "title": "ListSecretScopesParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksSecretScope": {
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Id"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "name": {
+                "default": "",
+                "title": "Name",
+                "type": "string"
+              },
+              "backend_type": {
+                "default": "",
+                "title": "Backend Type",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "title": "DatabricksSecretScope",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksSecretScope"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "SecretScopeList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_secret_scopes",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "create_secret_scope",
+      "description": "Create a new secret scope in the connected Databricks workspace.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "scope_name": {
+            "description": "Name for the new secret scope.",
+            "title": "Scope Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope_name"
+        ],
+        "title": "CreateSecretScopeParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.create_secret_scope",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "delete_secret_scope",
+      "description": "Permanently delete a secret scope and every secret inside it. Cannot be undone.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "scope_name": {
+            "description": "Secret scope name to permanently delete.",
+            "title": "Scope Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope_name"
+        ],
+        "title": "DeleteSecretScopeParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.delete_secret_scope",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "list_secrets",
+      "description": "List secret keys (never values) stored in a secret scope.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "scope_name": {
+            "description": "Secret scope name from list_secret_scopes.",
+            "title": "Scope Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope_name"
+        ],
+        "title": "ListSecretsParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DatabricksSecret": {
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Id"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "key": {
+                "default": "",
+                "title": "Key",
+                "type": "string"
+              },
+              "last_updated_timestamp": {
+                "default": "",
+                "title": "Last Updated Timestamp",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "title": "DatabricksSecret",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/DatabricksSecret"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "SecretList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.list_secrets",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "put_secret",
+      "description": "Create or update a secret's value in a scope. The value is write-only -- Databricks never returns it back.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "scope_name": {
+            "description": "Secret scope name.",
+            "title": "Scope Name",
+            "type": "string"
+          },
+          "key": {
+            "description": "Secret key name.",
+            "title": "Key",
+            "type": "string"
+          },
+          "string_value": {
+            "description": "Secret value to store.",
+            "title": "String Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope_name",
+          "key",
+          "string_value"
+        ],
+        "title": "PutSecretParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.put_secret",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "delete_secret",
+      "description": "Permanently delete one secret key from a scope. Cannot be undone.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "scope_name": {
+            "description": "Secret scope name.",
+            "title": "Scope Name",
+            "type": "string"
+          },
+          "key": {
+            "description": "Secret key name to permanently delete.",
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope_name",
+          "key"
+        ],
+        "title": "DeleteSecretParams",
+        "type": "object"
+      },
+      "return_schema": {},
+      "event": "databricks-connector.delete_secret",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    },
+    {
+      "name": "audit_workspace",
+      "description": "Build one aggregated health report across the connected Databricks workspace: clusters running without auto-termination, idle SQL warehouses, and recent failed job runs.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id; omit to use the only connected workspace.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "title": "AuditWorkspaceParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "AuditFinding": {
+            "properties": {
+              "id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ],
+                "title": "Id"
+              },
+              "title": {
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "severity": {
+                "default": "medium",
+                "title": "Severity",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ],
+            "title": "AuditFinding",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "findings": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/AuditFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "summary": {
+            "default": "",
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "AuditReport",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "databricks-connector.audit_workspace",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "databricks"
+    }
+  ],
+  "signals": [],
+  "schedules": [],
+  "required_scopes": [],
+  "icon_size_bytes": 405,
+  "lifecycle": {
+    "health_check": {
+      "interval_sec": 60
+    }
+  },
+  "secrets": [
+    {
+      "name": "databricks_connections",
+      "description": "Your connected Databricks workspaces -- stored as a JSON array, one entry per workspace, each with its own workspace_url and Personal Access Token / OAuth service principal credentials. Managed through connect_databricks / disconnect_databricks -- you should not need to edit this directly.",
+      "required": true,
+      "write_mode": "both",
+      "max_bytes": 65536,
+      "scope": "user",
+      "rotation_hint_days": 180
+    }
+  ],
+  "panels": [
+    {
+      "panel_id": "secrets",
+      "slot": "right",
+      "title": "Secrets",
+      "tree": {},
+      "icon": "KeyRound",
+      "refresh": "manual",
+      "center_overlay": false
+    },
+    {
+      "panel_id": "databricks_sidebar",
+      "slot": "left",
+      "title": "",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": false
+    },
+    {
+      "panel_id": "databricks_clusters",
+      "slot": "center",
+      "title": "Databricks -- Clusters",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    },
+    {
+      "panel_id": "databricks_jobs",
+      "slot": "center",
+      "title": "Databricks -- Jobs",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    },
+    {
+      "panel_id": "databricks_sql_warehouses",
+      "slot": "center",
+      "title": "Databricks -- SQL Warehouses",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    },
+    {
+      "panel_id": "databricks_catalog",
+      "slot": "center",
+      "title": "Databricks -- Unity Catalog",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    },
+    {
+      "panel_id": "databricks_repos_secrets",
+      "slot": "center",
+      "title": "Databricks -- Repos & Secrets",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    },
+    {
+      "panel_id": "databricks_settings",
+      "slot": "center",
+      "title": "Databricks -- App settings",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    }
+  ]
+}
