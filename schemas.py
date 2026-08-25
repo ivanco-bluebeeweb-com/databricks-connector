@@ -213,6 +213,9 @@ class SqlStatementResult(sdl.Entity):
     columns_json: str = "[]"
     rows_json: str = "[]"
     error_detail: str = ""
+    columns: list[str] = []
+    rows: list = []
+    error_message: str = ""
 
 
 class GetStatementStatusParams(BaseModel):
@@ -261,6 +264,8 @@ class ListTablesParams(BaseModel):
 class DatabricksTable(sdl.Entity):
     name: str = ""
     full_name: str = ""
+    catalog_name: str = ""
+    schema_name: str = ""
     table_type: str = ""
     data_source_format: str = ""
     owner: str = ""
