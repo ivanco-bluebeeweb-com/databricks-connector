@@ -45,7 +45,7 @@ async def list_clusters(ctx, params: ListClustersParams) -> ActionResult:
         rows = await dbc.list_clusters(ctx, conn)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=ClusterList(items=[_to_cluster(c) for c in rows]))
+    return ActionResult.success(data=ClusterList(items=[_to_cluster(c) for c in rows]), summary="Clusters listed.")
 
 
 @chat.function(
@@ -65,7 +65,7 @@ async def get_cluster(ctx, params: ClusterActionParams) -> ActionResult:
         c = await dbc.get_cluster(ctx, conn, params.cluster_id)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=_to_cluster(c))
+    return ActionResult.success(data=_to_cluster(c), summary="Cluster retrieved.")
 
 
 @chat.function(

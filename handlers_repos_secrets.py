@@ -42,7 +42,7 @@ async def list_repos(ctx, params: ListReposParams) -> ActionResult:
         rows = await dbc.list_repos(ctx, conn)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=RepoList(items=[_to_repo(r) for r in rows]))
+    return ActionResult.success(data=RepoList(items=[_to_repo(r) for r in rows]), summary="Repos listed.")
 
 
 @chat.function(
@@ -65,7 +65,7 @@ async def create_repo(ctx, params: CreateRepoParams) -> ActionResult:
         row = await dbc.create_repo(ctx, conn, spec)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=_to_repo(row))
+    return ActionResult.success(data=_to_repo(row), summary="Repo created.")
 
 
 @chat.function(
@@ -88,7 +88,7 @@ async def update_repo(ctx, params: UpdateRepoParams) -> ActionResult:
         row = await dbc.update_repo(ctx, conn, params.repo_id, spec)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=_to_repo(row))
+    return ActionResult.success(data=_to_repo(row), summary="Repo updated.")
 
 
 @chat.function(
@@ -109,7 +109,7 @@ async def delete_repo(ctx, params: DeleteRepoParams) -> ActionResult:
         await dbc.delete_repo(ctx, conn, params.repo_id)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="Repo removed."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="Repo removed."), summary="Repo deleted.")
 
 
 @chat.function(
@@ -130,7 +130,7 @@ async def list_secret_scopes(ctx, params: ListSecretScopesParams) -> ActionResul
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
     items = [DatabricksSecretScope(name=s.get("name", ""), backend_type=s.get("backend_type", "")) for s in rows]
-    return ActionResult.success(data=SecretScopeList(items=items))
+    return ActionResult.success(data=SecretScopeList(items=items), summary="Secret scopes listed.")
 
 
 @chat.function(
@@ -151,7 +151,7 @@ async def create_secret_scope(ctx, params: CreateSecretScopeParams) -> ActionRes
         await dbc.create_secret_scope(ctx, conn, params.scope_name)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="Secret scope created."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="Secret scope created."), summary="Secret scope created.")
 
 
 @chat.function(
@@ -172,7 +172,7 @@ async def delete_secret_scope(ctx, params: DeleteSecretScopeParams) -> ActionRes
         await dbc.delete_secret_scope(ctx, conn, params.scope_name)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="Secret scope deleted."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="Secret scope deleted."), summary="Secret scope deleted.")
 
 
 @chat.function(
@@ -193,7 +193,7 @@ async def list_secrets(ctx, params: ListSecretsParams) -> ActionResult:
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
     items = [DatabricksSecret(key=s.get("key", ""), last_updated_timestamp=s.get("last_updated_timestamp", 0)) for s in rows]
-    return ActionResult.success(data=SecretList(items=items))
+    return ActionResult.success(data=SecretList(items=items), summary="Secrets listed.")
 
 
 @chat.function(
@@ -214,7 +214,7 @@ async def put_secret(ctx, params: PutSecretParams) -> ActionResult:
         await dbc.put_secret(ctx, conn, params.scope_name, params.key, params.string_value)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="Secret saved."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="Secret saved."), summary="Put secret done.")
 
 
 @chat.function(
@@ -235,4 +235,4 @@ async def delete_secret(ctx, params: DeleteSecretParams) -> ActionResult:
         await dbc.delete_secret(ctx, conn, params.scope_name, params.key)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="Secret deleted."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="Secret deleted."), summary="Secret deleted.")

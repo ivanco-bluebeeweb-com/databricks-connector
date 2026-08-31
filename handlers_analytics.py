@@ -75,4 +75,4 @@ async def audit_workspace(ctx, params: AuditWorkspaceParams) -> ActionResult:
         f"{sum(1 for f in findings if f.kind == 'warehouse_no_autostop')} warehouse(s) without auto-stop, "
         f"{failed_recent} job(s) with a failed last run."
     )
-    return ActionResult.success(data=AuditReport(findings=findings, summary=summary))
+    return ActionResult.success(data=AuditReport(findings=findings, summary=summary), summary="Workspace audit ready.")

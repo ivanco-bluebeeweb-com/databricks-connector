@@ -117,7 +117,7 @@ async def connect_databricks(ctx, params: ConnectDatabricksParams) -> ActionResu
 async def list_connections(ctx, params: NoParams) -> ActionResult:
     """List connected Databricks workspaces."""
     conns = await _load_connections(ctx)
-    return ActionResult.success(data=ProviderConnectionList(items=[_to_entity(c) for c in conns]))
+    return ActionResult.success(data=ProviderConnectionList(items=[_to_entity(c) for c in conns]), summary="Connections listed.")
 
 
 @chat.function(

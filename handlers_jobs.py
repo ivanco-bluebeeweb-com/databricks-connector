@@ -45,7 +45,7 @@ async def list_jobs(ctx, params: ListJobsParams) -> ActionResult:
         rows = await dbc.list_jobs(ctx, conn)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=JobList(items=[_to_job(j) for j in rows]))
+    return ActionResult.success(data=JobList(items=[_to_job(j) for j in rows]), summary="Jobs listed.")
 
 
 @chat.function(
@@ -67,7 +67,7 @@ async def get_job(ctx, params: GetJobParams) -> ActionResult:
         return ActionResult.error(str(exc))
     except ValueError:
         return ActionResult.error("job_id must be numeric.")
-    return ActionResult.success(data=_to_job(j))
+    return ActionResult.success(data=_to_job(j), summary="Job retrieved.")
 
 
 @chat.function(
@@ -178,4 +178,4 @@ async def list_job_runs(ctx, params: ListJobRunsParams) -> ActionResult:
         )
         for r in rows
     ]
-    return ActionResult.success(data=JobRunList(items=items))
+    return ActionResult.success(data=JobRunList(items=items), summary="Job runs listed.")

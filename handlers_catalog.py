@@ -36,7 +36,7 @@ async def list_catalogs(ctx, params: ListCatalogsParams) -> ActionResult:
     items = [DatabricksCatalog(
         name=c.get("name", ""), owner=c.get("owner", ""), comment=c.get("comment", ""),
     ) for c in rows]
-    return ActionResult.success(data=CatalogList(items=items))
+    return ActionResult.success(data=CatalogList(items=items), summary="Catalogs listed.")
 
 
 @chat.function(
@@ -60,7 +60,7 @@ async def list_uc_schemas(ctx, params: ListSchemasParams) -> ActionResult:
         name=s.get("name", ""), catalog_name=s.get("catalog_name", ""),
         owner=s.get("owner", ""), comment=s.get("comment", ""),
     ) for s in rows]
-    return ActionResult.success(data=SchemaList(items=items))
+    return ActionResult.success(data=SchemaList(items=items), summary="Uc schemas listed.")
 
 
 @chat.function(
@@ -85,7 +85,7 @@ async def list_uc_tables(ctx, params: ListTablesParams) -> ActionResult:
         schema_name=t.get("schema_name", ""), table_type=t.get("table_type", ""),
         owner=t.get("owner", ""),
     ) for t in rows]
-    return ActionResult.success(data=TableList(items=items))
+    return ActionResult.success(data=TableList(items=items), summary="Uc tables listed.")
 
 
 @chat.function(
@@ -109,7 +109,7 @@ async def get_uc_table(ctx, params: GetTableParams) -> ActionResult:
         name=t.get("name", ""), catalog_name=t.get("catalog_name", ""),
         schema_name=t.get("schema_name", ""), table_type=t.get("table_type", ""),
         owner=t.get("owner", ""),
-    ))
+    ), summary="Uc table retrieved.")
 
 
 @chat.function(
@@ -130,4 +130,4 @@ async def delete_uc_table(ctx, params: DeleteTableParams) -> ActionResult:
         await dbc.delete_table(ctx, conn, params.full_name)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="Table deleted."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="Table deleted."), summary="Uc table deleted.")

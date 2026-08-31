@@ -44,7 +44,7 @@ async def list_sql_warehouses(ctx, params: ListSqlWarehousesParams) -> ActionRes
         rows = await dbc.list_sql_warehouses(ctx, conn)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=SqlWarehouseList(items=[_to_wh(w) for w in rows]))
+    return ActionResult.success(data=SqlWarehouseList(items=[_to_wh(w) for w in rows]), summary="Sql warehouses listed.")
 
 
 @chat.function(
@@ -73,7 +73,7 @@ async def create_sql_warehouse(ctx, params: CreateSqlWarehouseParams) -> ActionR
         row = await dbc.create_sql_warehouse(ctx, conn, spec)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=_to_wh(row))
+    return ActionResult.success(data=_to_wh(row), summary="Sql warehouse created.")
 
 
 @chat.function(
@@ -94,7 +94,7 @@ async def start_sql_warehouse(ctx, params: SqlWarehouseActionParams) -> ActionRe
         await dbc.start_sql_warehouse(ctx, conn, params.warehouse_id)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="SQL warehouse starting."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="SQL warehouse starting."), summary="Sql warehouse start requested.")
 
 
 @chat.function(
@@ -115,7 +115,7 @@ async def stop_sql_warehouse(ctx, params: SqlWarehouseActionParams) -> ActionRes
         await dbc.stop_sql_warehouse(ctx, conn, params.warehouse_id)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="SQL warehouse stopping."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="SQL warehouse stopping."), summary="Sql warehouse stop requested.")
 
 
 @chat.function(
@@ -136,7 +136,7 @@ async def delete_sql_warehouse(ctx, params: DeleteSqlWarehouseParams) -> ActionR
         await dbc.delete_sql_warehouse(ctx, conn, params.warehouse_id)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="SQL warehouse deleted."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="SQL warehouse deleted."), summary="Sql warehouse deleted.")
 
 
 @chat.function(
@@ -169,7 +169,7 @@ async def execute_sql(ctx, params: ExecuteSqlParams) -> ActionResult:
         columns=[c.get("name", "") for c in ((row.get("manifest", {}) or {}).get("schema", {}) or {}).get("columns", [])],
         rows=(row.get("result", {}) or {}).get("data_array", []) or [],
         error_message=((row.get("status", {}) or {}).get("error", {}) or {}).get("message", ""),
-    ))
+    ), summary="Execute sql done.")
 
 
 @chat.function(
@@ -197,7 +197,7 @@ async def get_statement_status(ctx, params: GetStatementStatusParams) -> ActionR
         columns=[c.get("name", "") for c in ((row.get("manifest", {}) or {}).get("schema", {}) or {}).get("columns", [])],
         rows=(row.get("result", {}) or {}).get("data_array", []) or [],
         error_message=((row.get("status", {}) or {}).get("error", {}) or {}).get("message", ""),
-    ))
+    ), summary="Statement status retrieved.")
 
 
 @chat.function(
@@ -218,4 +218,4 @@ async def cancel_statement(ctx, params: GetStatementStatusParams) -> ActionResul
         await dbc.cancel_statement(ctx, conn, params.statement_id)
     except dbc.ClientFail as exc:
         return ActionResult.error(str(exc))
-    return ActionResult.success(data=DeleteResult(ok=True, detail="Statement canceled."))
+    return ActionResult.success(data=DeleteResult(ok=True, detail="Statement canceled."), summary="Cancel statement done.")
