@@ -39,6 +39,8 @@ class ProviderConnection(sdl.Entity):
 
 
 class ProviderConnectionList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[ProviderConnection] = []
 
 
@@ -47,6 +49,8 @@ class DisconnectDatabricksParams(BaseModel):
 
 
 class DeleteResult(sdl.Entity):
+    id: str = ""
+    title: str = ""
     ok: bool = True
     detail: str = ""
 
@@ -58,6 +62,8 @@ class ListClustersParams(BaseModel):
 
 
 class DatabricksCluster(sdl.Entity):
+    id: str = ""
+    title: str = ""
     cluster_id: str = ""
     cluster_name: str = ""
     state: str = ""
@@ -68,6 +74,8 @@ class DatabricksCluster(sdl.Entity):
 
 
 class ClusterList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksCluster] = []
 
 
@@ -103,6 +111,8 @@ class ListJobsParams(BaseModel):
 
 
 class DatabricksJob(sdl.Entity):
+    id: str = ""
+    title: str = ""
     job_id: str = ""
     name: str = ""
     creator: str = ""
@@ -112,6 +122,8 @@ class DatabricksJob(sdl.Entity):
 
 
 class JobList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksJob] = []
 
 
@@ -126,6 +138,8 @@ class RunJobParams(BaseModel):
 
 
 class RunResult(sdl.Entity):
+    id: str = ""
+    title: str = ""
     run_id: str = ""
     job_id: str = ""
     state: str = ""
@@ -148,6 +162,8 @@ class ListJobRunsParams(BaseModel):
 
 
 class DatabricksJobRun(sdl.Entity):
+    id: str = ""
+    title: str = ""
     run_id: str = ""
     job_id: str = ""
     run_name: str = ""
@@ -158,6 +174,8 @@ class DatabricksJobRun(sdl.Entity):
 
 
 class JobRunList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksJobRun] = []
 
 
@@ -168,6 +186,7 @@ class ListSqlWarehousesParams(BaseModel):
 
 
 class DatabricksSqlWarehouse(sdl.Entity):
+    title: str = ""
     id: str = ""
     name: str = ""
     state: str = ""
@@ -177,6 +196,8 @@ class DatabricksSqlWarehouse(sdl.Entity):
 
 
 class SqlWarehouseList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksSqlWarehouse] = []
 
 
@@ -206,6 +227,8 @@ class ExecuteSqlParams(BaseModel):
 
 
 class SqlStatementResult(sdl.Entity):
+    id: str = ""
+    title: str = ""
     statement_id: str = ""
     status: str = ""
     is_done: bool = False
@@ -230,12 +253,16 @@ class ListCatalogsParams(BaseModel):
 
 
 class DatabricksCatalog(sdl.Entity):
+    id: str = ""
+    title: str = ""
     name: str = ""
     owner: str = ""
     comment: str = ""
 
 
 class CatalogList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksCatalog] = []
 
 
@@ -245,6 +272,8 @@ class ListSchemasParams(BaseModel):
 
 
 class DatabricksSchema(sdl.Entity):
+    id: str = ""
+    title: str = ""
     name: str = ""
     catalog_name: str = ""
     owner: str = ""
@@ -252,6 +281,8 @@ class DatabricksSchema(sdl.Entity):
 
 
 class SchemaList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksSchema] = []
 
 
@@ -262,6 +293,8 @@ class ListTablesParams(BaseModel):
 
 
 class DatabricksTable(sdl.Entity):
+    id: str = ""
+    title: str = ""
     name: str = ""
     full_name: str = ""
     catalog_name: str = ""
@@ -272,6 +305,8 @@ class DatabricksTable(sdl.Entity):
 
 
 class TableList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksTable] = []
 
 
@@ -292,6 +327,7 @@ class ListReposParams(BaseModel):
 
 
 class DatabricksRepo(sdl.Entity):
+    title: str = ""
     id: str = ""
     path: str = ""
     url: str = ""
@@ -300,6 +336,8 @@ class DatabricksRepo(sdl.Entity):
 
 
 class RepoList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksRepo] = []
 
 
@@ -328,11 +366,15 @@ class ListSecretScopesParams(BaseModel):
 
 
 class DatabricksSecretScope(sdl.Entity):
+    id: str = ""
+    title: str = ""
     name: str = ""
     backend_type: str = ""
 
 
 class SecretScopeList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksSecretScope] = []
 
 
@@ -352,11 +394,15 @@ class ListSecretsParams(BaseModel):
 
 
 class DatabricksSecret(sdl.Entity):
+    id: str = ""
+    title: str = ""
     key: str = ""
     last_updated_timestamp: str = ""
 
 
 class SecretList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     items: list[DatabricksSecret] = []
 
 
@@ -380,11 +426,15 @@ class AuditWorkspaceParams(BaseModel):
 
 
 class AuditFinding(sdl.Entity):
+    id: str = ""
+    title: str = ""
     kind: str = ""
     detail: str = ""
     severity: str = "medium"
 
 
 class AuditReport(sdl.Entity):
+    id: str = ""
+    title: str = ""
     findings: list[AuditFinding] = []
     summary: str = ""
